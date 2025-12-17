@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="PWSService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="PWSData" EntityType="PWSService.PWSData"/>
+                <EntitySet Name="ValidationRules" EntityType="PWSService.ValidationRules"/>
+                <EntitySet Name="SummaryData" EntityType="PWSService.SummaryData"/>
+                <EntitySet Name="ValidationData" EntityType="PWSService.ValidationData"/>
+                <EntitySet Name="ACDOCA_grp" EntityType="PWSService.ACDOCA_grp"/>
+            </EntityContainer>
+            <EntityType Name="PWSData">
+                <Key>
+                    <PropertyRef Name="GL_Account"/>
+                </Key>
+                <Property Name="GL_Account" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="Sequence" Type="Edm.Int32"/>
+                <Property Name="GLAccount_Description" Type="Edm.String" MaxLength="200"/>
+                <Property Name="AccountType" Type="Edm.String" MaxLength="20"/>
+                <Property Name="AccountType2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="Balcarryfwd_500" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Utilization_570" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Reversal_580" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Increase_520" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Reclassification_540" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="AddCg_510" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Merger_515" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="ICTransf_535" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="InterestEffect_585" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Total_Calculation" Type="Edm.Decimal" Precision="15" Scale="2"/>
+            </EntityType>
+            <EntityType Name="ValidationRules">
+                <Key>
+                    <PropertyRef Name="Number"/>
+                </Key>
+                <Property Name="Number" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="Check" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ARP" Type="Edm.String" MaxLength="50"/>
+                <Property Name="Frequency" Type="Edm.String" MaxLength="26"/>
+                <Property Name="ValidationRule" Type="Edm.String"/>
+                <Property Name="Reason" Type="Edm.String"/>
+                <Property Name="CorrectionRule" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="SummaryData">
+                <Key>
+                    <PropertyRef Name="GL_Account"/>
+                </Key>
+                <Property Name="GL_Account" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="CheckName" Type="Edm.String"/>
+                <Property Name="Message" Type="Edm.String"/>
+                <Property Name="Sequence" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="ValidationData">
+                <Key>
+                    <PropertyRef Name="GL_Account"/>
+                </Key>
+                <Property Name="GL_Account" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="Sequence" Type="Edm.Int32"/>
+                <Property Name="GLAccount_Description" Type="Edm.String" MaxLength="200"/>
+                <Property Name="AccountType" Type="Edm.String" MaxLength="20"/>
+                <Property Name="AccountType2" Type="Edm.String" MaxLength="20"/>
+                <Property Name="Balcarryfwd_500" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="InterestEffect_585" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Total_Calculation" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="Utilization_570" Type="Edm.String"/>
+                <Property Name="check_1_570" Type="Edm.String"/>
+                <Property Name="Reversal_580" Type="Edm.String"/>
+                <Property Name="check_2_580" Type="Edm.String"/>
+                <Property Name="check_3_580" Type="Edm.String"/>
+                <Property Name="ov_check_3_580" Type="Edm.String"/>
+                <Property Name="check_4_580" Type="Edm.String"/>
+                <Property Name="ov_check_4_580" Type="Edm.String"/>
+                <Property Name="check_5_585" Type="Edm.String"/>
+                <Property Name="ov_check_5_585" Type="Edm.String"/>
+                <Property Name="Reclassification_540" Type="Edm.String"/>
+                <Property Name="check_6_540" Type="Edm.String"/>
+                <Property Name="ov_check_6_540" Type="Edm.String"/>
+                <Property Name="AddCg_510" Type="Edm.String"/>
+                <Property Name="Merger_515" Type="Edm.String"/>
+                <Property Name="ICTransf_535" Type="Edm.String"/>
+                <Property Name="check_7_510_515_535" Type="Edm.String"/>
+                <Property Name="Increase_520" Type="Edm.String"/>
+                <Property Name="check_8_520" Type="Edm.String"/>
+                <Property Name="check_9_totalcal" Type="Edm.String"/>
+                <Property Name="check_11" Type="Edm.String"/>
+                <Property Name="check_12" Type="Edm.String"/>
+                <Property Name="check_13" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="ACDOCA_grp">
+                <Key>
+                    <PropertyRef Name="Ledger"/>
+                    <PropertyRef Name="Company_Code"/>
+                    <PropertyRef Name="FiscalYear"/>
+                    <PropertyRef Name="DocumentNumber"/>
+                    <PropertyRef Name="GL_Line_Item"/>
+                </Key>
+                <Property Name="Ledger" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="Company_Code" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="FiscalYear" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="DocumentNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="GL_Line_Item" Type="Edm.String" MaxLength="7" Nullable="false"/>
+                <Property Name="GL_Fiscal_Year" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Ledger_specific_Document_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Record_Type" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Transaction_type" Type="Edm.String" MaxLength="3"/>
+                <Property Name="GL_Transaction_Type" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Business_Transaction" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Business_Transaction_Category" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Business_Transaction_Type" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Closing_Step" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Reference_procedure" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Log_system_source" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reference_Org_Unit" Type="Edm.String" MaxLength="9"/>
+                <Property Name="Reference_Document" Type="Edm.String" MaxLength="16"/>
+                <Property Name="Ref_Doc_Line_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Ref_Doc_Item_Group" Type="Edm.String" MaxLength="1"/>
+                <Property Name="Sub_Transaction" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Accounting_Notification_UUID" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Offsetting_Entry_Item" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Is_Reversing_Another_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Is_Reversed" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Is_true_reversal" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Reversal_Ref_Trans" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reversal_Organizatns" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reversal_Ref_No" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reversal_Reference_Document_Line_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Reversal_Sub_Transaction" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Is_SettlingTransferring_Another_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Is_SettledTransferred" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Preced_RefTransact" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preced_RefLogSystem" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preced_RefOrgUnit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preced_RefDocument" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preceding_Ref_Doc_Line_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Preceding_Sub_Transaction" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Multiple_PrecRef_ID" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Preceding_JE_CoCode" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preceding_JE_Year" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Preceding_JE_DocNo" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PrecedingJE_LineItem" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Secondary_journal_entry" Type="Edm.String" MaxLength="255"/>
+                <Property Name="UUID_of_Financial_Closing_Run" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Organizational_Change" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Doc_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Doc_System" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Doc_Org_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Document_No" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Document_Line_Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Source_Document_Subitem" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Commitment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reason_why_this_item_is_obsolete" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Balance_Transaction_Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Transaction_Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Company_Code_Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Global_Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Functional_Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="Freely_Defined_Currency_1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_2" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_3" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_4" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_5" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_6" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_7" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Freely_Defined_Currency_8" Type="Edm.String" MaxLength="255"/>
+                <Property Name="CO_Object_Currency" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Grant_Currency" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Base_Unit_of_Measure" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ValUnit_of_Measure" Type="Edm.String" MaxLength="255"/>
+                <Property Name="RefUnit_of_Measure" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reference_Quantity_Type" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Inventory_Unit_of_Measure" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Add_Unit_of_Measure1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Add_Unit_of_Measure2" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Add_Unit_of_Measure3" Type="Edm.String" MaxLength="255"/>
+                <Property Name="UoM_CO_Valuation_Quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Account_Number" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Cost_Center" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Profit_Center" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Functional_Area" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Area" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Controlling_Area" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Segment" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Sender_cost_center" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Profit_Ctr" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Func_Area" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Trading_PartBA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Trading_Partner_No" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Segment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Amount_in_Balance_Transaction_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Transaction_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Group_Valuation_Amnt_in_Transaction_Crcy" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PrCtr_Valuation_Amnt_in_Transaction_Crcy" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Amount_in_Company_Code_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Global_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Functional_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_1" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_2" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_3" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_4" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_5" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_6" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_7" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Freely_Defined_Currency_8" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Fixed_Amount_in_Global_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Group_Val_Fixed_Amount_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="PrCtr_Val_Fixed_Amount_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Total_Price_Variance_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Group_Val_Total_Price_Var_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="PrCtr_Val_Total_Price_Var_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Fixed_Price_Variance_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Group_ValFixed_Price_Var_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="PrCtr_Val_Fixed_Price_Var_in_Global_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_CO_Object_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Amount_in_Grant_Currency" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_Local_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_GrpCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_1" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_2" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_3" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_4" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_5" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_6" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_7" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_in_Freely_Defined_Currency_8" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_Local_Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_GrpCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_1" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_2" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_3" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_4" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_5" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_6" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_7" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="ExtValue_in_Freely_Defined_Currency_8" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Value_SP_LocalCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Fixed_quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Valuation_quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Fixed_valuation_qty" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Reference_quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Add_Quantity_1" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Add_Quantity_2" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="Add_Quantity_3" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="CO_Valuation_Quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="CO_Valuation_Quantity_Fix" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="InvValue_LocalCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="InvValue_GroupCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="InvValue_Freely_Defined_Currency_1" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="InvValue_Freely_Defined_Currency_2" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltInvValue_LC" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltInvValue_GrpCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_Freely_Defined_Currency_1" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="AltValue_Freely_Defined_Currency_2" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="MvAvgPrice_LocalCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="MvAvgPrice_GroupCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="MAP_AnotherCrcy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="MAP_4Crcy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="StdPrice_LocalCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="StdPrice_GroupCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="StdPrice_AnotherCrcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="StdPrice_4Crcy" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="InvVal_SP_LocalCrcy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Inventory_Quantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="DebitCredit_Ind" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Posting_Period" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Fiscal_Year_Variant" Type="Edm.String" MaxLength="3"/>
+                <Property Name="PeriodYear" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Posting_Date" Type="Edm.Date"/>
+                <Property Name="Document_Date" Type="Edm.Date"/>
+                <Property Name="Document_Type" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Item" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Assignment" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Posting_Key" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Document_Status" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Transaction_Item_Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Item_Category" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Transaction" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SLA_Line_Item_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Changed_Docsplit" Type="Edm.String" MaxLength="2"/>
+                <Property Name="User_Name" Type="Edm.String" MaxLength="20"/>
+                <Property Name="Time_Stamp_of_Creation" Type="Edm.String" MaxLength="20"/>
+                <Property Name="Time_Stamp_of_Last_Change" Type="Edm.String" MaxLength="20"/>
+                <Property Name="Elimination_PrCtr" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_object" Type="Edm.String" MaxLength="3"/>
+                <Property Name="GL_Account_Type" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Chart_of_Accounts" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Alternative_Account_No" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Alternative_COA" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Consolidation_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Consolidation_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Company" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Consolidation_COA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Financial_Statement_Item" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Subitem_Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Subitem" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Invoice_Reference" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Fiscal_Year" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ITEM_VERSION1" Type="Edm.String" MaxLength="8"/>
+                <Property Name="FollowOn_Doc_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PO_Category" Type="Edm.String" MaxLength="16"/>
+                <Property Name="Logical_System_of_Purchasing_Document" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Purchasing_Document" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ITEM_VERSION2" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Seq_No_of_Account_Assgt" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Text" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Order" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Order_Item" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Customer" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Serv_Rendered_Date" Type="Edm.Date"/>
+                <Property Name="Billing_Period_of_Performance_Start_Date" Type="Edm.Date"/>
+                <Property Name="Billing_Period_of_Performance_End_Date" Type="Edm.Date"/>
+                <Property Name="Condition_Contract" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Translation_Date" Type="Edm.Date"/>
+                <Property Name="Profit_Center_Derivation_Srce" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Breakdown_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Scale_Numerator" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Account_type" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Special_GL_Ind" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Tax_CountryRegion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Tax_Code" Type="Edm.String" MaxLength="3"/>
+                <Property Name="House_Bank" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Account_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Value_date" Type="Edm.Date"/>
+                <Property Name="Open_Item_Management" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Clearing_Date" Type="Edm.Date"/>
+                <Property Name="Clearing_Document" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Clearing_Fiscal_Year" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Open_Item_Reference_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Open_Item_Reference_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Aging_for_Advanced_Valuation" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Aging_Increment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Depreciation_Area" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Asset" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Subnumber" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Asset_Value_Date" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Asset_Transaction_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Trans_Type_Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Depreciation_Period" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Group_Asset" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SUBNUMBER_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Distrib_Rule_Group" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Asset_Class" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Account_Determination" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Asset" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Subnumber" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Asset_Subnumber" Type="Edm.String" MaxLength="255"/>
+                <Property Name="TRANSACTION_TYPE_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ASSET_VALUE_DATE_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Orig_Val_Date" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Complete_Retirement" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Amount_Posted" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Percentage_Rate" Type="Edm.Decimal" Precision="3" Scale="2"/>
+                <Property Name="Manual_Proportional_Values" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Cost_Estimate_Number" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Price_control" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Material_Price_Determination_Control" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Spec_stk_valuation" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Vendor_stock_valuation" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Special_Stock" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Valuation_Time_Stamp" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SD_Doc_of_Inventory" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SD_Item_of_Inventory" Type="Edm.String" MaxLength="4"/>
+                <Property Name="WBSElem_of_Inventory" Type="Edm.String" MaxLength="255"/>
+                <Property Name="WBSELEM_OF_INVENTORY_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Vendor_of_Inventory" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Valuation_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Valuation_Area" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Price_Unit_LocalCrcy" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Price_Unit_GroupCrcy" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Price_Unit_ACrcy" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Price_Unit_4Crcy" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Orig_process_catego" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Procurealtprocess" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Production_Process_No" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Period_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ITEM_VERSION3" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Inventory_Movement_Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Company_Code_in_Sender_System" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sender_General_Ledger_Account" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sender_Account_Assignment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sender_Account_Assignment_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Object_number" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CO_subkey" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Origin_Group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Obj_Source" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="DrCr_indicator_CO" Type="Edm.String" MaxLength="8"/>
+                <Property Name="DrCr_Ind_Origin" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Debit_Type" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Quantity_Is_Incomplete" Type="Edm.Decimal" Precision="8"/>
+                <Property Name="Offsetting_Account" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Offsetting_Account_Type" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Item_Completed" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Personnel_Number" Type="Edm.String" MaxLength="13"/>
+                <Property Name="Profitab_Segmt_No" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Type_of_Profitability_Segment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PAObjNr_relevant_for_CO_compatibility" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Object_Class" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Logical_System" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_CoCode" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Object_Class" Type="Edm.String" MaxLength="255"/>
+                <Property Name="LOGICAL_SYSTEM_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Valuation_strategy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ORIGIN_OBJECT_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_Order_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_CCtr" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_activity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Source_Bus_process" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_Profit_Center" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Origin_Material" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Variance_Origin_Account" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Variance_Origin_Group" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Account_Assignment" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Object_Type" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Activity_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Order" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Order_category" Type="Edm.String" MaxLength="2"/>
+                <Property Name="WBS_Element" Type="Edm.String" MaxLength="32"/>
+                <Property Name="WBS_ELEMENT_VERSION1" Type="Edm.String" MaxLength="32"/>
+                <Property Name="Project_definition" Type="Edm.String" MaxLength="16"/>
+                <Property Name="PROJECT_DEFINITION_VERSION1" Type="Edm.String" MaxLength="16"/>
+                <Property Name="Network" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Network_activity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Process" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cost_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accounting_Indicator" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Resource" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Notification" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Document_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Document" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Document_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Service_Contract_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Contract" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Contract_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Solution_Order" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Solution_Order_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Provider_Contract" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Contract_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Revenue_Accounting_Contract" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Performance_Obligation" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Operating_concern" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Account_Assignment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Object_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ParActivity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_order_no" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Order_Category" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Partner_WBS_Element_internal_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Work_Breakdown_Structure_Element" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Project_Definition_internal_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Project_Def" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Sales_Order_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Sales_Order_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Partner_profsegment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Project_Network" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Part_Project_Network_Activity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Business_Process" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Cost_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Service_Document_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Service_Document" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Service_Document_Item" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Statistical_account_assignment_type_1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Statistical_account_assignment_type_2" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Statistical_account_assignment_type_3" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Document_item" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Document_Number" Type="Edm.String" MaxLength="16"/>
+                <Property Name="Posting_Row" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CO_Posting_Row_1" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CO_Posting_Row_2" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CO_Posting_Row_5" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CO_Posting_Row_6" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CO_Posting_Row_7" Type="Edm.String" MaxLength="10"/>
+                <Property Name="POSTING_ROW_VERSION1" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RefDoc_Posting_row_1" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RefDoc_Posting_row_2" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RefDoc_Posting_row_5" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RefDoc_Posting_row_6" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RefDoc_Posting_row_7" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Overtime_Category" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Work_Item_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Object_ID" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Activity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Order_item_number" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Suboperation" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Equipment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Functional_Location" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Assembly" Type="Edm.String" MaxLength="255"/>
+                <Property Name="MaintActivityType" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Order_planning_ind" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Priority_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Priority" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Superior_Order" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Material_Group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Order_Item_Number" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Origin_Operation_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Planned_PartsWork" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Billing_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Organization" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Distribution_Channel" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Division" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Product_Sold" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Product_Sold_Group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Customer_Group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="CountryRegion_of_Customer_or_Supplier" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Industry" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_District" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Billto_Party" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Shipto_Party" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Group_key" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Dummy_function_in_length_1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="CRM_Cost_Element" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Product_Hierarchy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Product_Group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Country_WE" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ExportDomestic" Type="Edm.String" MaxLength="255"/>
+                <Property Name="F_3rd_AFC" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Segment" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Field" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Product_SubGroup" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PaRS_material_number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PaRS_Company" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Core_Prod_Indicator" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BusField_local" Type="Edm.String" MaxLength="255"/>
+                <Property Name="License_Product" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SUPPLIER_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="F_3rd_Party_Vendor" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Indication_group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Document_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Order_Reason" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Acct_Assmt_Grp_Mat" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Payer" Type="Edm.String" MaxLength="255"/>
+                <Property Name="LabOffice" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Material_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ITEM_CATEGORY_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="TRADING_PARTNER_NO_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Employee" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Valuation_Class" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Acct_Assmt_Grp_Cust" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ROPUOPU" Type="Edm.String" MaxLength="255"/>
+                <Property Name="BF_structure" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sales_Country" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Marketing_Field" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ExchRate_EURGBP" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cons_IS_Flag" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Site" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Dummy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cash_Origin_Company_Code" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cash_Origin_Account" Type="Edm.String" MaxLength="255"/>
+                <Property Name="FM_Area" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Commitment_Item" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Funds_Center" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Funded_Program" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Fund" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Grant" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Budget_Period" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Fund" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Grant" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Par_Budget_Per" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Budget_Account" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Company_Code_for_Budget_Account" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Budget_Consumption_Date" Type="Edm.Date"/>
+                <Property Name="Posting_Period_for_Budget_Consumption" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Year_of_Budget_Consumption" Type="Edm.String" MaxLength="255"/>
+                <Property Name="BudgetRelevant" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Budget_Consumption_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Amount_Type_for_Budget_Consumption" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Sponsored_Program" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sponsored_Class" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Budget_Validity_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Earmarked_Funds" Type="Edm.String" MaxLength="255"/>
+                <Property Name="DOCUMENT_ITEM_VERSION1" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Product_Group_Financial_Services" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Branch_Financial_Services" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Data_Source" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Joint_venture" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Equity_group" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Recovery_Indicator" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Partner" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Billing_indicator" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Equity_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Production_Month" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Billing_Month" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Proc_Operational_Month" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cutback_Run_ID_JVA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="JVA_Activity_Joint_Venture_Accounting" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Venture_JVA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Equity_Group_JVA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Sender_Rec_Ind" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Cutback_Account_JVA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Cutback_Cost_Object_JVA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Business_Entity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Building" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Land" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Rental_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Contract" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Service_Charge_Key" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Settlement_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Reference_date" Type="Edm.Date"/>
+                <Property Name="Partner_Business_Entity" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Building" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Land" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Rent_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Contract_Number" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Servic_Charge_Key" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Settlement_Unit" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Partner_Reference_Date" Type="Edm.Date"/>
+                <Property Name="Accrual_Object_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Logical_System_of_Accrual_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accrual_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accrual_Subobject" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accrual_Item_Type" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accrual_Reference_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Accrual_Value_Date" Type="Edm.Decimal" Precision="18" Scale="2"/>
+                <Property Name="Type_of_the_Financial_Valuation_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Financial_Valuation_Object" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Financial_Valuation_SubObject" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Net_Due_Date" Type="Edm.Date"/>
+                <Property Name="Risk_Class" Type="Edm.String" MaxLength="255"/>
+                <Property Name="DUMMY_VERSION1" Type="Edm.String" MaxLength="255"/>
+                <Property Name="LEMS_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Process_code" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Assignment_type" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Assignment_ID" Type="Edm.String" MaxLength="32"/>
+                <Property Name="YCAYYYCBI" Type="Edm.String" MaxLength="255"/>
+                <Property Name="YCAYYPROVTXT" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Purpose_Code_Field" Type="Edm.String" MaxLength="255"/>
+                <Property Name="FI_invoice_format_BUKRSBELNRGJAHR" Type="Edm.String" MaxLength="255"/>
+                <Property Name="DUMMY_VERSION2" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Followup_action" Type="Edm.String" MaxLength="255"/>
+                <Property Name="SDM_Versioning" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Migration_Source" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Migrated_Line_Item_ID" Type="Edm.String" MaxLength="255"/>
+                <Property Name="Data_Aging_Filter" Type="Edm.String" MaxLength="255"/>
+                <Property Name="AccountNumber" Type="Edm.String" MaxLength="12"/>
+                <Property Name="GroupAccountNumber" Type="Edm.String" MaxLength="8"/>
+                <Property Name="Group_Account_Number" Type="Edm.String" MaxLength="8"/>
+            </EntityType>
+            <Annotations Target="PWSService.PWSData/Balcarryfwd_500">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Utilization_570">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Reversal_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Increase_520">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Reclassification_540">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/AddCg_510">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Merger_515">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/ICTransf_535">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/InterestEffect_585">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.PWSData/Total_Calculation">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.SummaryData/CheckName">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Balcarryfwd_500">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/InterestEffect_585">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Total_Calculation">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Utilization_570">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_1_570">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Reversal_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_2_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_3_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/ov_check_3_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_4_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/ov_check_4_580">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_5_585">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/ov_check_5_585">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Reclassification_540">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_6_540">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/ov_check_6_540">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/AddCg_510">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Merger_515">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/ICTransf_535">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_7_510_515_535">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/Increase_520">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_8_520">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_9_totalcal">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_11">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_12">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="PWSService.ValidationData/check_13">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
